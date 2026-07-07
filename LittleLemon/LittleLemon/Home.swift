@@ -6,19 +6,23 @@
 //
 
 import SwiftUI
+internal import CoreData
 
 struct Home: View {
+    let persistence = PersistenceController.shared
     var body: some View {
         TabView {
-            Tab("Menu",systemImage: "list.dash") {
-                Menu()
-            }
-            
-            Tab("Profile", systemImage: "square.and.pencil") {
-                UserProfile()
-            }
-        
+            Menu()
+                .tabItem {
+                    Label("Menu", systemImage: "list.dash")
+                }
+
+            UserProfile()
+                .tabItem {
+                    Label("Profile", systemImage: "square.and.pencil")
+                }
         }
+        .environment(\.managedObjectContext, persistence.container.viewContext)
     }
 }
 
